@@ -14,6 +14,8 @@
   --glass-blur: blur(30px) saturate(170%);
   --glass-shadow: 0 14px 40px rgba(0,0,0,.42), 0 2px 10px rgba(0,0,0,.28);
   --glass-sheen: .30;                               /* 镜面扫光强度 */
+  /* 衬底：玻璃叠加在彩色壁纸上会"过色"，垫一层暗底让它读起来中性 */
+  --glass-scrim: linear-gradient(rgba(9,11,18,.62), rgba(9,11,18,.52));
 
   /* 表面（组件沿用旧变量名，值换成玻璃/透明） */
   --bg-app: transparent;
@@ -82,6 +84,7 @@
   --glass-hi: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.35);
   --glass-shadow: 0 12px 34px rgba(31,38,60,.16), 0 2px 8px rgba(31,38,60,.08);
   --glass-sheen: .75;
+  --glass-scrim: linear-gradient(rgba(255,255,255,.34), rgba(255,255,255,.22));
 
   --bg-hover: rgba(255,255,255,.42);
   --bg-active: rgba(255,255,255,.62);
@@ -123,10 +126,10 @@
   pointer-events: none;
   filter: blur(70px) saturate(150%);
   background:
-    radial-gradient(40% 44% at 14% 6%, #4c1d95 0%, transparent 62%),
-    radial-gradient(36% 40% at 82% 8%, #0e7490 0%, transparent 60%),
-    radial-gradient(46% 48% at 60% 82%, #1e3a8a 0%, transparent 64%),
-    radial-gradient(32% 32% at 18% 86%, #831843 0%, transparent 60%),
+    radial-gradient(40% 44% at 14% 6%, rgba(76,29,149,.75) 0%, transparent 62%),
+    radial-gradient(36% 40% at 82% 8%, rgba(14,116,144,.62) 0%, transparent 60%),
+    radial-gradient(46% 48% at 60% 82%, rgba(30,58,138,.70) 0%, transparent 64%),
+    radial-gradient(32% 32% at 18% 86%, rgba(131,24,67,.62) 0%, transparent 60%),
     linear-gradient(160deg, #0b0d14, #12141d);
 }
 :root[data-theme='light'] #root::before {
@@ -959,7 +962,7 @@ body,
 /* ---------- 玻璃基材 ---------- */
 .toolbar, .sidebar, .detail, .statusbar, .table-wrap, .modal, .panel, .tool-card, .context-menu {
   position: relative;
-  background: var(--glass-1);
+  background: var(--glass-scrim), var(--glass-1);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-edge);
@@ -1045,21 +1048,31 @@ body,
 }
 .ft-row { position: relative; }
 
-/* 方法：胶囊（GET 蓝 / POST 绿 / 其它按令牌） */
-.ft-col.method > span, .ft-col.method > .method-get, .ft-col.method > .method-post,
-.ft-col.method > .method-put, .ft-col.method > .method-delete,
-.ft-col.method > .method-patch, .ft-col.method > .method-other {
-  display: inline-block;
-  min-width: 52px;
-  padding: 4px 7px;
+/* 方法：胶囊。注意真实 DOM 是 <div class="ft-col method method-get">GET</div>——
+   类名挂在单元格自身上，没有内部 span，所以必须按 .ft-col.method.method-* 选。
+   单元格有内联 width:74px，这里用 margin 收窄成贴合文字的胶囊（56+9*2=74，不影响列宽）。 */
+.ft-col.method {
+  margin: 6px 9px;
+  flex: 0 0 56px !important;
+  width: 56px !important;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
   border-radius: var(--r-pill);
-  text-align: center;
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: .04em;
   background: color-mix(in srgb, currentColor 15%, transparent);
-  border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 26%, transparent);
 }
+.ft-col.method.method-get { color: var(--method-get); }
+.ft-col.method.method-post { color: var(--method-post); }
+.ft-col.method.method-put { color: var(--method-put); }
+.ft-col.method.method-delete { color: var(--method-delete); }
+.ft-col.method.method-patch { color: var(--method-patch); }
+.ft-col.method.method-other { color: var(--method-other); }
 
 /* 状态码：等宽 + 语义色（令牌已给色，这里补字重与对齐） */
 .ft-col.status, .ft-col.time, .ft-col.size { font-variant-numeric: tabular-nums; }
