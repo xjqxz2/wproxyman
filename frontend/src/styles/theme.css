@@ -2,58 +2,142 @@
    Design tokens are defined as CSS variables; components consume them. */
 
 :root {
-  /* Surfaces */
-  --bg-app: #1a1b1e;
-  --bg-sidebar: #212226;
-  --bg-panel: #1e1f23;
-  --bg-toolbar: #26272b;
-  --bg-statusbar: #26272b;
-  --bg-hover: #2c2d33;
-  --bg-active: #31323a;
-  --bg-input: #2a2b31;
-  --bg-selected: rgba(59, 130, 246, 0.18);
+  /* ================= Liquid Glass 令牌（深色为默认） ================= */
+  color-scheme: dark;
 
-  /* Borders */
-  --border: #35363c;
-  --border-light: #3d3e45;
-  --border-focus: #3b82f6;
+  /* 玻璃基材：底色渐变 + 背景模糊 + 边缘高光 + 落影 */
+  --glass-1: linear-gradient(180deg, rgba(255,255,255,.13), rgba(255,255,255,.07));
+  --glass-2: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
+  --glass-well: rgba(120,120,128,.26);              /* 内凹玻璃（输入框/分段轨道） */
+  --glass-edge: rgba(255,255,255,.20);
+  --glass-hi: inset 0 1px 0 rgba(255,255,255,.34), inset 0 -1px 0 rgba(255,255,255,.10);
+  --glass-blur: blur(30px) saturate(170%);
+  --glass-shadow: 0 14px 40px rgba(0,0,0,.42), 0 2px 10px rgba(0,0,0,.28);
+  --glass-sheen: .30;                               /* 镜面扫光强度 */
 
-  /* Text */
-  --text-primary: #e4e4e7;
-  --text-secondary: #9b9ca3;
-  --text-tertiary: #71727a;
-  --text-disabled: #4d4e55;
+  /* 表面（组件沿用旧变量名，值换成玻璃/透明） */
+  --bg-app: transparent;
+  --bg-sidebar: transparent;
+  --bg-panel: transparent;
+  --bg-toolbar: transparent;
+  --bg-statusbar: transparent;
+  --bg-hover: rgba(255,255,255,.08);
+  --bg-active: rgba(255,255,255,.12);
+  --bg-input: var(--glass-well);
+  --bg-selected: rgba(255,255,255,.18);
 
-  /* Accent */
-  --accent: #3b82f6;
-  --accent-hover: #2563eb;
-  --accent-soft: rgba(59, 130, 246, 0.15);
+  /* 边框 */
+  --border: rgba(255,255,255,.10);
+  --border-light: rgba(255,255,255,.16);
+  --border-focus: #0a84ff;
 
-  /* Status colors */
-  --ok: #34d399;
-  --warn: #fbbf24;
-  --error: #f87171;
-  --info: #60a5fa;
+  /* 文字（Apple label / secondaryLabel 体系） */
+  --text-primary: #f5f5f7;
+  --text-secondary: #aeaeb2;
+  --text-tertiary: #8e8e93;
+  --text-disabled: #5a5a5f;
 
-  /* Method colors */
-  --method-get: #60a5fa;
-  --method-post: #fbbf24;
-  --method-put: #c084fc;
-  --method-delete: #f87171;
-  --method-patch: #34d399;
-  --method-other: #9b9ca3;
+  /* 强调色与语义色（Apple 系统色） */
+  --accent: #0a84ff;
+  --accent-hover: #409cff;
+  --accent-soft: rgba(10,132,255,.22);
+  --ok: #30d158;
+  --warn: #ff9f0a;
+  --error: #ff453a;
+  --info: #0a84ff;
 
-  /* WS */
-  --ws-bg: rgba(52, 211, 153, 0.12);
-  --ws-text: #34d399;
+  /* 方法色 */
+  --method-get: #0a84ff;
+  --method-post: #30d158;
+  --method-put: #bf5af2;
+  --method-delete: #ff453a;
+  --method-patch: #ff9f0a;
+  --method-other: #98989d;
 
-  /* Sizes */
-  --toolbar-h: 46px;
-  --statusbar-h: 26px;
+  --ws-bg: rgba(48,209,88,.18);
+  --ws-text: #30d158;
+
+  /* 同心圆角：面板 22 → 控件 14 → 卡片 12 → 胶囊 */
+  --r-panel: 22px;
+  --r-ctl: 14px;
+  --r-card: 12px;
+  --r-pill: 999px;
+
+  /* 尺寸 */
+  --toolbar-h: 54px;
+  --statusbar-h: 36px;
   --sidebar-w: 216px;
-  --detail-w: 460px;
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --detail-w: 440px;
+  --font-sans: -apple-system, 'SF Pro Text', 'SF Pro Display', BlinkMacSystemFont, system-ui, 'Segoe UI Variable', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans SC', sans-serif;
   --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+}
+
+/* ---------- 浅色（Liquid Glass 经典形态） ---------- */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --glass-1: linear-gradient(180deg, rgba(255,255,255,.62), rgba(255,255,255,.42));
+  --glass-2: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.34));
+  --glass-well: rgba(120,120,128,.14);
+  --glass-edge: rgba(255,255,255,.65);
+  --glass-hi: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.35);
+  --glass-shadow: 0 12px 34px rgba(31,38,60,.16), 0 2px 8px rgba(31,38,60,.08);
+  --glass-sheen: .75;
+
+  --bg-hover: rgba(255,255,255,.42);
+  --bg-active: rgba(255,255,255,.62);
+  --bg-selected: rgba(255,255,255,.72);
+
+  --border: rgba(120,120,128,.20);
+  --border-light: rgba(120,120,128,.28);
+
+  --text-primary: #1c1c1e;
+  --text-secondary: #6c6c70;
+  --text-tertiary: #8e8e93;
+  --text-disabled: #b0b0b5;
+
+  --accent: #007aff;
+  --accent-hover: #0a84ff;
+  --accent-soft: rgba(0,122,255,.16);
+  --ok: #248a3d;
+  --warn: #b25000;
+  --error: #d70015;
+  --info: #007aff;
+
+  --method-get: #007aff;
+  --method-post: #34c759;
+  --method-put: #8944ab;
+  --method-delete: #d70015;
+  --method-patch: #b25000;
+  --method-other: #8e8e93;
+
+  --ws-bg: rgba(52,199,89,.16);
+  --ws-text: #248a3d;
+}
+
+/* ---------- 壁纸：5 层径向渐变 + 大半径模糊 ---------- */
+#root::before {
+  content: '';
+  position: fixed;
+  inset: -20%;
+  z-index: 0;
+  pointer-events: none;
+  filter: blur(70px) saturate(150%);
+  background:
+    radial-gradient(40% 44% at 14% 6%, #4c1d95 0%, transparent 62%),
+    radial-gradient(36% 40% at 82% 8%, #0e7490 0%, transparent 60%),
+    radial-gradient(46% 48% at 60% 82%, #1e3a8a 0%, transparent 64%),
+    radial-gradient(32% 32% at 18% 86%, #831843 0%, transparent 60%),
+    linear-gradient(160deg, #0b0d14, #12141d);
+}
+:root[data-theme='light'] #root::before {
+  filter: blur(70px) saturate(150%);
+  background:
+    radial-gradient(38% 42% at 12% 8%, #ff9a8b 0%, transparent 62%),
+    radial-gradient(34% 38% at 78% 4%, #a78bfa 0%, transparent 60%),
+    radial-gradient(44% 46% at 62% 78%, #60a5fa 0%, transparent 64%),
+    radial-gradient(34% 34% at 22% 84%, #fbcfe8 0%, transparent 60%),
+    radial-gradient(30% 30% at 92% 62%, #fde68a 0%, transparent 58%),
+    linear-gradient(160deg, #eef1f7, #e6ebf5);
 }
 
 * {
@@ -861,3 +945,200 @@ body,
 .tag.green { background: rgba(52, 211, 153, 0.15); color: var(--ok); }
 .tag.amber { background: rgba(251, 191, 36, 0.15); color: var(--warn); }
 .tag.red { background: rgba(248, 113, 113, 0.15); color: var(--error); }
+
+/* ==========================================================================
+   Liquid Glass 材质层（覆盖在原组件样式之上；只改外观，不动 DOM 结构）
+   ========================================================================== */
+
+/* ---------- 浮动布局：面板之间留缝，形成"玻璃浮岛" ---------- */
+/* 注意：壁纸是 fixed + z-index:0 的伪元素，应用内容必须显式抬到它上面，
+   否则按绘制顺序（非定位块先于定位元素）会被壁纸整片盖住。 */
+.app { position: relative; z-index: 1; padding: 10px; gap: 10px; }
+.app-body { gap: 10px; min-height: 0; }
+
+/* ---------- 玻璃基材 ---------- */
+.toolbar, .sidebar, .detail, .statusbar, .table-wrap, .modal, .panel, .tool-card, .context-menu {
+  position: relative;
+  background: var(--glass-1);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--r-panel);
+  box-shadow: var(--glass-hi), var(--glass-shadow);
+  overflow: hidden;
+}
+
+/* 镜面扫光：一层 118° 白色渐变 + screen 混合，像斜射光扫过玻璃表面 */
+.toolbar::before, .sidebar::before, .detail::before, .statusbar::before,
+.table-wrap::before, .modal::before, .tool-card::before {
+  content: '';
+  position: absolute;
+  left: -10%; right: -10%; top: -60%; height: 110%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--glass-sheen);
+  mix-blend-mode: screen;
+  background: linear-gradient(118deg, rgba(255,255,255,.75), rgba(255,255,255,0) 46%);
+}
+/* 玻璃内的内容要盖在扫光之上 */
+.toolbar > *, .sidebar > *, .detail > *, .statusbar > *,
+.table-wrap > *, .modal > *, .tool-card > * { position: relative; z-index: 1; }
+
+.toolbar { border-radius: var(--r-panel); }
+.statusbar { border-radius: var(--r-panel); }
+
+/* ---------- 顶栏控件：按钮外凸、输入内凹 ---------- */
+.tb-btn {
+  border-radius: var(--r-ctl);
+  border: 1px solid var(--glass-edge);
+  background: var(--glass-2);
+  box-shadow: var(--glass-hi), 0 1px 3px rgba(0,0,0,.25);
+}
+.tb-btn:hover { background: var(--bg-hover); }
+.tb-btn.active {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.tb-search {
+  border-radius: var(--r-ctl);
+  border: 1px solid var(--glass-edge);
+  background: var(--glass-well);
+  box-shadow: inset 0 2px 6px rgba(0,0,0,.28), inset 0 -1px 0 rgba(255,255,255,.10);
+}
+.tb-search:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  box-shadow: inset 0 2px 6px rgba(0,0,0,.24), 0 0 0 4px var(--accent-soft);
+}
+.tb-sep { background: var(--border-light); }
+
+/* ---------- 侧栏：选中项 = 抬起的玻璃胶囊（不是色块） ---------- */
+.sl-section-title { letter-spacing: .10em; }
+.sl-item {
+  border-radius: var(--r-ctl);
+  border: 1px solid transparent;
+}
+.sl-item:hover { background: var(--bg-hover); border-color: var(--glass-edge); }
+.sl-item.selected {
+  color: var(--accent);
+  font-weight: 600;
+  background: var(--glass-2);
+  border-color: var(--glass-edge);
+  box-shadow: var(--glass-hi), 0 2px 8px rgba(0,0,0,.22);
+}
+
+/* ---------- 流量表：行选中 = 整行玻璃胶囊 ---------- */
+.ft-row { transition: background .12s ease; }
+.ft-row:hover { background: var(--bg-hover); }
+.ft-row.selected {
+  background: var(--glass-2);
+  box-shadow: var(--glass-hi);
+  border-radius: var(--r-card);
+}
+.ft-row.selected::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 7px; bottom: 7px;
+  width: 3px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(var(--accent), color-mix(in srgb, var(--accent) 55%, #bf5af2));
+}
+.ft-row { position: relative; }
+
+/* 方法：胶囊（GET 蓝 / POST 绿 / 其它按令牌） */
+.ft-col.method > span, .ft-col.method > .method-get, .ft-col.method > .method-post,
+.ft-col.method > .method-put, .ft-col.method > .method-delete,
+.ft-col.method > .method-patch, .ft-col.method > .method-other {
+  display: inline-block;
+  min-width: 52px;
+  padding: 4px 7px;
+  border-radius: var(--r-pill);
+  text-align: center;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  background: color-mix(in srgb, currentColor 15%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+}
+
+/* 状态码：等宽 + 语义色（令牌已给色，这里补字重与对齐） */
+.ft-col.status, .ft-col.time, .ft-col.size { font-variant-numeric: tabular-nums; }
+.status-2xx { font-weight: 600; }
+.status-4xx, .status-5xx { font-weight: 700; }
+
+/* ---------- 详情：iOS 分段控件 + 指标条 ---------- */
+.detail-tabs {
+  gap: 2px;
+  padding: 3px;
+  margin: 10px 16px 12px;
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--r-card);
+  background: var(--glass-well);
+  box-shadow: inset 0 2px 5px rgba(0,0,0,.26);
+}
+.detail-tab {
+  flex: 1;
+  text-align: center;
+  padding: 7px 0;
+  border-radius: 9px;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+}
+.detail-tab:hover { background: transparent; color: var(--text-primary); }
+.detail-tab.active {
+  color: var(--text-primary);
+  font-weight: 600;
+  background: var(--glass-2);
+  box-shadow: var(--glass-hi), 0 2px 6px rgba(0,0,0,.28);
+}
+.detail-tab.active::after { display: none; }   /* 分段控件不要下划线 */
+
+/* 指标条：小玻璃胶囊 */
+.dm-strip { display: flex; gap: 8px; padding: 0 16px 12px; }
+.dm-cell {
+  flex: 1;
+  padding: 9px 11px;
+  border-radius: var(--r-card);
+  border: 1px solid var(--glass-edge);
+  background: var(--glass-2);
+  box-shadow: var(--glass-hi);
+  display: flex; flex-direction: column; gap: 2px;
+}
+.dm-cell b { font-family: var(--font-mono); font-size: 15px; font-weight: 600; }
+.dm-cell span { font-size: 10.5px; color: var(--text-tertiary); }
+
+/* ---------- 通用控件 ---------- */
+.btn {
+  border-radius: var(--r-ctl);
+  border: 1px solid var(--glass-edge);
+  background: var(--glass-2);
+  box-shadow: var(--glass-hi), 0 1px 3px rgba(0,0,0,.22);
+}
+.btn:hover { background: var(--bg-hover); }
+.btn.primary {
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(150deg, var(--accent), color-mix(in srgb, var(--accent) 70%, #5e5ce6));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 2px 10px var(--accent-soft);
+}
+.input {
+  border-radius: var(--r-ctl);
+  border: 1px solid var(--glass-edge);
+  background: var(--glass-well);
+  box-shadow: inset 0 2px 6px rgba(0,0,0,.24);
+}
+.input:focus {
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  box-shadow: inset 0 2px 6px rgba(0,0,0,.20), 0 0 0 4px var(--accent-soft);
+}
+.switch { border: 1px solid var(--glass-edge); box-shadow: inset 0 1px 3px rgba(0,0,0,.3); }
+.switch.on {
+  background: linear-gradient(180deg, #34c759, #248a3d);
+  border-color: transparent;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35);
+}
+.tag { border-radius: var(--r-pill); border: 1px solid var(--glass-edge); }
+.modal { box-shadow: var(--glass-hi), 0 30px 80px rgba(0,0,0,.55); }
+.modal-overlay { background: rgba(8,10,16,.45); backdrop-filter: blur(6px); }
+.resizer { background: var(--border); }

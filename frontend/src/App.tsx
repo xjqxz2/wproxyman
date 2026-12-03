@@ -25,7 +25,7 @@ import './styles/theme.css';
 export default function App() {
   // 从全局 store 中取出流量操作与各类应用状态 setter。
   const { setFlows, upsertFlow, removeFlow, clear, appendStream } = useFlows();
-  const { setProxy, setSSL, setCertInstalled, setToolConfig, setSettings, addPendingBreakpoint, removePendingBreakpoint, activeView, settingsOpen, setSettingsOpen } = useApp();
+  const { setProxy, setSSL, setCertInstalled, setToolConfig, settings, setSettings, addPendingBreakpoint, removePendingBreakpoint, activeView, settingsOpen, setSettingsOpen } = useApp();
   // ready — 标记初始数据是否已加载完成（目前用于保证事件订阅前数据就绪）。
   const [ready, setReady] = useState(false);
 
@@ -113,6 +113,22 @@ export default function App() {
   }, []);
 
   // 界面布局：工具栏 → 主内容区（来源栏 + 流量表/工具面板 + 详情面板）→ 状态栏；
+  // 主题：把 settings.theme 落到 <html data-theme>，CSS 令牌据此切换整套材质。
+  // 'system' / 空值 时跟随系统，并监听系统切换（用户改 macOS 外观后立即生效）。
+  useEffect(() => {
+    const wanted = settings?.theme && settings.theme !== 'system' ? settings.theme : '';
+    const mq = window.matchMedia('(prefers-color-scheme: light)');
+    const apply = () => {
+      const light = wanted ? wanted === 'light' : mq.matches;
+      document.documentElement.dataset.theme = light ? 'light' : 'dark';
+    };
+    apply();
+    if (!wanted) {
+      mq.addEventListener('change', apply);
+      return () => mq.removeEventListener('change', apply);
+    }
+  }, [settings?.theme]);
+
   // 设置弹窗开启时在最上层渲染 SettingsPanel。
   return (
     <div className="app">
